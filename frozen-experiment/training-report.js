@@ -1,0 +1,4 @@
+'use strict';
+const fs=require('fs'),x=JSON.parse(fs.readFileSync(process.argv[2]||'training-long-checkpoint.json','utf8'));
+console.log('Training games completed:',x.training.filter(y=>!y.error).length,'of',x.trainTarget,'; evaluation completed:',x.evaluation.filter(y=>!y.error).length,'of',x.evalTarget*4,'; aborted:',x.aborted,'; selected candidate:',x.selectedCandidate,'; weights:',x.bestWeights);
+for(const name of ['trained','baseline','conservative','loose']){let a=x.evaluation.filter(z=>z.policy===name&&!z.error),n=a.length;if(!n)continue;let win=a.reduce((s,r)=>s+r.win,0)/n,score=a.reduce((s,r)=>s+r.score,0)/n,sd=n>1?Math.sqrt(a.reduce((s,r)=>s+(r.win-win)**2,0)/(n-1)):0,half=1.96*sd/Math.sqrt(n);console.log(`${name}: ${n} games, mean win share ${(win*100).toFixed(1)}% (approx. 95% CI ${(Math.max(0,win-half)*100).toFixed(1)}–${(Math.min(1,win+half)*100).toFixed(1)}%), average score ${score.toFixed(1)}`)}

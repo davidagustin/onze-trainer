@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('assert'), P=require('./progression.js');
+const d1=new Date('2026-01-01T12:00:00Z'),d2=new Date('2026-01-02T12:00:00Z');
+let s=P.blank();let a=P.record(s,'u1',1,d1);assert(!a.ok);s=a.state;assert.equal(s.review[0].id,'u1');assert.equal(P.nextQuestion(s,'count',true,d1),null);assert.equal(P.nextQuestion(s,'count',true,d2).id,'u1');a=P.record(s,'u1',0,d2,true);s=a.state;assert.equal(s.review.length,0);
+assert(!P.status(s,'count').targetMet);s=P.record(P.blank(),'u1',0,d1).state;s=P.record(s,'u2',1,d2).state;s=P.record(s,'u3',0,d2).state;assert(P.status(s,'count').targetMet);assert.equal(P.status(s,'count').attempts,3);assert.equal(P.status(s,'mixed').correct,3);
+const pick=seed=>P.nextQuestion(P.blank(),'mixed',false,d1,seed).id;assert.equal(pick(9),pick(9));assert(new Set(Array.from({length:20},(_,i)=>pick(i+1))).size>1);assert.equal(P.nextQuestion(P.blank(),'count',false,d1,5).objective,'count');
+let z=P.record(P.blank(),'u1',1,d1).state;z=P.record(z,'u1',0,d1).state;assert.equal(z.attempts.length,1);assert.equal(z.review.length,1);z=P.record(z,'u1',0,d1,true).state;assert.equal(z.review.length,1);z=P.record(z,'u1',0,d2,true).state;assert.equal(z.review.length,0);z=P.record(z,'u1',0,d2).state;z=P.record(z,'u2',1,d2).state;z=P.record(z,'u1',0,new Date('2026-01-03T12:00:00Z')).state;assert(P.status(z,'count').targetMet);assert.deepEqual(P.normalize({attempts:[null],review:[null]}),P.blank());assert.deepEqual(P.normalize(null),P.blank());assert.deepEqual(P.normalize({attempts:'broken',review:[]}),P.blank());assert.throws(()=>P.record(s,'u1',99,d1));
+assert.equal(P.all.find(x=>x.id==='u3').choices[P.all.find(x=>x.id==='u3').answer],'Seven');assert.equal(P.all.find(x=>x.id==='u4').choices[P.all.find(x=>x.id==='u4').answer],'Eight');
+const E=require('./engine.js');assert(E.melds(['4H','5H','6H','7H'],E.defaults).runs.some(x=>x.indices.length===4));assert(!E.melds(['4H','5H','6C','7H'],E.defaults).runs.some(x=>x.indices.length===4));
+console.log('Progress tests passed: seeded mixed/focused choice, 3-deck and wild counts, delayed error review, practice signals and corrupt-state recovery.');

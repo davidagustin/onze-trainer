@@ -1,0 +1,7 @@
+'use strict';
+const assert=require('assert'), A=require('./engine.js'), B=require('./engine-fast.js'),GA=require('./game.js'),GB=require('./game-fast.js');
+let state=812347;function rand(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;}
+for(let k=0;k<1000;k++){const o={...A.defaults,aceHigh:k%2===0,requireNatural:k%3!==0,wildJokers:k%4!==0,wildRedAces:k%5!==0,minRun:k%7===0?3:4};let d=A.deck(o),h=[];for(let j=0;j<11;j++)h.push(d.splice(Math.floor(rand()*d.length),1)[0]);assert.deepStrictEqual(B.melds(h,o),A.melds(h,o));}
+console.log('1000 varied hands: exact meld lists match');
+function play(G,seed,rules){let g=G.create({seed,players:3,simulation:true,rules}),history=[],actions=0;while(actions++<30000){let v=g.simulationView();if(v.gameOver)return {scores:v.players.map(x=>x.score),actions,history};if(v.phase==='roundEnd'){g.actCurrent({type:'nextRound'});continue}let l=g.legalCurrent(),a;if(v.phase==='draw')a={type:'draw',source:'stock'};else if(l.contracts.length)a={type:'down',choice:0};else if(l.layoffs.length)a={type:'layoff',...l.layoffs[0]};else a={type:'discard',cardIndex:l.discards[(seed+actions)%l.discards.length]};history.push(JSON.stringify(a));g.actCurrent(a)}throw Error('aborted');}
+for(let i=0;i<100;i++){let rules={aceHigh:i%2===0,requireNatural:i%3!==0,layoffOthersOnDown:i%4===0};assert.deepStrictEqual(play(GB,i+1,rules),play(GA,i+1,rules));if(i%10===9)console.log('complete games matched:',i+1)}

@@ -1,0 +1,26 @@
+/* Structural responsive safeguards; this is not a visual or browser-layout test. */
+'use strict';
+const fs=require('fs'),assert=require('assert');
+const css=fs.readFileSync('style.css','utf8'),html=fs.readFileSync('index.html','utf8'),js=fs.readFileSync('game-ui.js','utf8');
+assert.match(html,/<meta\s+name="viewport"\s+content="width=device-width,\s*initial-scale=1"/i,'viewport scales to screen');
+assert.match(css,/@media\s*\(max-width:\s*800px\)/,'tablet breakpoint');
+assert.match(css,/@media\s*\(max-width:\s*420px\)/,'phone breakpoint');
+assert.match(css,/\.game-players\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}/,'phone player columns shrink');
+assert.match(css,/\.game-layout\s*\{grid-template-columns:1fr\}/,'game layout stacks');
+assert.match(css,/\.table-wrap\{max-width:100%;overflow-x:auto\}/,'wide data tables scroll locally');
+assert.match(css,/\.game-zone \.button,\.game-action \.button,\.contract-pagination \.button\{width:100%/,'phone game controls stack');
+assert.match(css,/\.contract-pagination \.button,[\s\S]*?min-height:44px/,'action controls have minimum touch height');
+assert.match(css,/@media\s*\(prefers-reduced-motion:reduce\)/,'reduced motion respected');
+assert.match(css,/#game-status\{position:sticky;top:0/,'phone turn status remains visible');
+assert.match(css,/\.game-quick:not\(\[hidden\]\)\{position:sticky;bottom:/,'phone quick actions stay near hand');
+assert.match(css,/\.game-quick-controls \.button,\.game-quick-controls select\{[^}]*min-height:44px/,'quick actions are touch-sized');
+assert.match(js,/Quick action: choose a card to discard/,'quick discard is labeled');
+assert.match(css,/button:focus-visible/,'keyboard focus indication');
+assert.match(js,/setAttribute\('aria-live','polite'\)/,'page changes announced');
+assert.match(js,/aria-label','Choose a legal layoff'/,'layoff selector labeled');
+assert.match(js,/aria-label','Choose a card to discard'/,'discard selector labeled');
+console.log('Responsive structural checks passed; browser rendering, overflow and touch usability still require device testing.');
+assert.match(css,/\.tabs\{overflow:visible;display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/,'phone tabs wrap visibly');
+assert.match(css,/\.card-chip button,\.card-chip select\{min-height:44px;min-width:44px/,'card edit targets are touch-sized');
+assert.match(fs.readFileSync('app.js','utf8'),/<details><summary>\$\{row.outCount\}/,'outs details remain expandable');
+console.log('Phone navigation, touch targets and expandable outs structural checks passed.');
