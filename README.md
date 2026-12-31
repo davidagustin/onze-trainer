@@ -1,6 +1,6 @@
 # Onze Trainer
 
-Open `index.html` directly in a modern browser. The app runs locally without installation, an account, a server, or a network connection. The clickable source links require internet access. Games last only for the browser session; refreshing or starting a new game clears the game in progress.
+Play the [hosted preview](https://onze-trainer.pages.dev), or open `index.html` directly in a modern browser. The app runs locally without installation, an account, a server, or a network connection. The clickable source links require internet access. Games last only for the browser session; refreshing or starting a new game clears the game in progress.
 
 ## Start here
 
@@ -35,13 +35,13 @@ Design references: [Nielsen Norman Group on video-game heuristics](https://www.n
 
 With Node.js already available, run `node tests.js`, `node game-tests.js`, `node drill-tests.js`, `node ui-tests.js`, and `node responsive-tests.js`. The app itself only needs a browser. No package installation is required. Automated tests cover the documented rule profile, physical copies, wilds and overlap, turn phases, hidden-information views, scoring, a deterministic complete game, the coach and a mock-DOM controller smoke test; they cannot prove correctness for every house variant or game state.
 
-## Potential free hosting (review before deployment)
+## Hosting
 
-A simplified preview is hosted separately by the owner at `onze-trainer.pages.dev`. This revised working copy is not that deployed preview. Review a public-only asset snapshot and obtain approval before publishing changes; do not publish tests, this README, private files or unrelated projects.
+A revised preview is hosted separately by the owner at `onze-trainer.pages.dev`. The deployed snapshot contains the revised app assets. Review a public-only asset snapshot and obtain approval before publishing changes; do not publish tests, this README, private files or unrelated projects.
 
 ## Revised profile and experiment isolation
 
-This separate working copy changes legal play by adding configurable buying and joker retrieval. The prior 10,000-game experiment used the simplified profile and its results do not evaluate these rules. Re-run any simulation with this revised engine and label its rules, policies and seed range; do not combine outcomes across profiles. This working copy is not the public preview or a deployment.
+The revised app changes legal play relative to the frozen experiment by adding configurable buying and joker retrieval. The prior 10,000-game experiment used the simplified profile and its results do not evaluate these rules. Re-run any simulation with this revised engine and label its rules, policies and seed range; do not combine outcomes across profiles. The hosted preview uses the revised app profile.
 
 The playable table presents contract arrangements in pages of 50, with controls for later pages. Exhaustive searches, especially for wild-heavy or large hands and later pages, can take a long time; pagination limits what is displayed at once, not the number of possible arrangements. The manual position coach and its sampled objective have their own limits described above.
 
